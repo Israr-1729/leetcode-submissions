@@ -1,25 +1,22 @@
 class Solution {
 public:
     vector<int> findMissingElements(vector<int>& nums) {
+        int maxm = INT_MIN; 
         int minm = INT_MAX;
-        int maxm = INT_MIN;
-        unordered_set<int> numbers;
-
-        for(int a : nums)
+        unordered_set<int> copy;
+        for(int i : nums)
         {
-            minm = min(minm, a);
-            maxm = max(maxm, a);
-            numbers.insert(a);
+            copy.insert(i);
+            maxm = max(maxm, i);
+            minm = min(minm, i);
         }
 
         vector<int> result;
-        for(int i = minm; i<=maxm; i++)
+        for(int i = minm; i <= maxm; i++)
         {
-            if(numbers.contains(i))
-            continue;
-            else
+            if(!copy.contains(i))
             result.push_back(i);
         }
-    return result;
+        return result;
     }
 };
