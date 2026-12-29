@@ -1,49 +1,38 @@
 class Solution {
 public:
 
-    bool isSorted(const vector<int> &arr)
+    bool isSorted(vector<int> &friends, unordered_map<int, int> &idtopos)
     {
-        int size = arr.size();
-        for(int i = 0; i<size-1; i++)
+        for(int i = 0; i < friends.size()-1; i++)
         {
-            if(arr[i+1]<arr[i])
+            if(idtopos[friends[i]] > idtopos[friends[i+1]])
             return false;
         }
         return true;
     }
 
-    vector<int> sortRecursively(vector<int> friends, map<int, int> rank)
+    void onePass(vector<int> &friends, unordered_map<int, int> &idtopos)
     {
-        int size = friends.size();
-        vector<int> friendsRank(size);
-        for(int i = 0; i<size; i++)
+        for(int i = 0; i < friends.size()-1; i++)
         {
-            friendsRank[i] = rank[friends[i]];
+            if(idtopos[friends[i]] > idtopos[friends[i+1]])
+            swap(friends[i], friends[i+1]);
         }
-        if(isSorted(friendsRank))
-        return friends;
 
+        if(isSorted(friends, idtopos))
+        return;
         else
-        {
-            for(int i = 0; i<friends.size()-1; i++)
-            {
-                if(rank[friends[i+1]]<rank[friends[i]])
-                {
-                    swap(friends[i+1], friends[i]);
-                }
-            }
-        }
-        return sortRecursively(friends, rank);
+        onePass(friends, idtopos);
     }
 
     vector<int> recoverOrder(vector<int>& order, vector<int>& friends) {
-        map<int, int> rank;
-        int size = order.size();
-        for(int i = 0; i<size; i++)
+        unordered_map<int, int> idtopos;
+        for(int i = 0; i < order.size(); i++)
         {
-            rank[order[i]] = i;
+            idtopos[order[i]] = i;
         }
 
-        return sortRecursively(friends, rank);
+        onePass(friends,idtopos);
+        return friends;
     }
 };
